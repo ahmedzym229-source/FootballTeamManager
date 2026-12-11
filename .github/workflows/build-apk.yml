@@ -35,10 +35,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - 
       - name: Build APK
         run: |
           cd FootballTeamManager
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path(".").rglob("build.gradle*"):
+              s = p.read_text()
+              s = s.replace("VERSION_1_8", "VERSION_17")
+              p.write_text(s)
+          PY
           gradle assembleDebug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
