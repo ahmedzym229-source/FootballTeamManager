@@ -20,10 +20,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract project
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
         run: |
-          unzip -o *.zip -d .
-          ls -la
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Extract project
+        run: unzip -o *.zip -d .
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
